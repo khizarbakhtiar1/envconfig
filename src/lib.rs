@@ -5,13 +5,13 @@
 //!
 //! ## Features
 //!
-//! - 🔒 **Type-safe**: Derive macro for compile-time checked configuration structs
-//! - 📝 **Validation**: Built-in validators with custom validation support
-//! - 🔐 **Secret masking**: Sensitive fields are masked in Debug output
-//! - 📁 **Multi-environment**: Support for .env, .env.local, .env.production, etc.
-//! - 🎯 **Nested configs**: Support for nested configuration structures
-//! - 💬 **Excellent errors**: Clear, actionable error messages with suggestions
-//! - 📚 **Documentation**: Auto-generated documentation for your configuration
+//! - **Type-safe**: Derive macro for compile-time checked configuration structs
+//! - **Validation**: Built-in validators with custom validation support
+//! - **Secret masking**: Sensitive fields are masked in Debug output
+//! - **Multi-environment**: Support for .env, .env.local, .env.production, etc.
+//! - **Nested configs**: Support for nested configuration structures
+//! - **Excellent errors**: Clear, actionable error messages with suggestions
+//! - **Documentation**: Auto-generated documentation for your configuration
 //!
 //! ## Quick Start
 //!
@@ -232,7 +232,7 @@ pub fn print_config_help<T: FromEnv>() {
     
     for desc in descriptors {
         let required = if desc.optional { "optional" } else { "required" };
-        let secret = if desc.secret { " 🔒" } else { "" };
+        let secret = if desc.secret { " [secret]" } else { "" };
         
         println!("  {}{}", desc.env_name, secret);
         println!("  ├─ Type: {}", desc.type_name);
@@ -267,7 +267,7 @@ pub fn generate_config_docs<T: FromEnv>() -> String {
         let required = if desc.optional { "No" } else { "Yes" };
         let default = desc.default.as_deref().unwrap_or("-");
         let description = desc.description.as_deref().unwrap_or("-");
-        let secret_marker = if desc.secret { " 🔒" } else { "" };
+        let secret_marker = if desc.secret { " [secret]" } else { "" };
         
         output.push_str(&format!(
             "| `{}`{} | {} | {} | {} | {} |\n",

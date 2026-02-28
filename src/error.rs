@@ -22,7 +22,7 @@ impl fmt::Display for Error {
             ErrorKind::MissingField(field_error) => {
                 writeln!(f)?;
                 writeln!(f, "╭─────────────────────────────────────────────────────────────╮")?;
-                writeln!(f, "│ ❌ Missing required environment variable                    │")?;
+                writeln!(f, "│ [ERR] Missing required environment variable                │")?;
                 writeln!(f, "╰─────────────────────────────────────────────────────────────╯")?;
                 writeln!(f)?;
                 writeln!(f, "  Variable: {}", field_error.env_name)?;
@@ -35,7 +35,7 @@ impl fmt::Display for Error {
                     writeln!(f)?;
                 }
                 
-                writeln!(f, "  💡 To fix this, set the environment variable:")?;
+                writeln!(f, "  Hint: To fix this, set the environment variable:")?;
                 writeln!(f)?;
                 writeln!(f, "     export {}=\"<value>\"", field_error.env_name)?;
                 writeln!(f)?;
@@ -48,7 +48,7 @@ impl fmt::Display for Error {
             ErrorKind::ParseError(field_error) => {
                 writeln!(f)?;
                 writeln!(f, "╭─────────────────────────────────────────────────────────────╮")?;
-                writeln!(f, "│ ❌ Failed to parse environment variable                     │")?;
+                writeln!(f, "│ [ERR] Failed to parse environment variable                 │")?;
                 writeln!(f, "╰─────────────────────────────────────────────────────────────╯")?;
                 writeln!(f)?;
                 writeln!(f, "  Variable: {}", field_error.env_name)?;
@@ -64,16 +64,16 @@ impl fmt::Display for Error {
                 // Provide type-specific suggestions
                 match field_error.expected_type.as_str() {
                     "bool" => {
-                        writeln!(f, "  💡 Valid boolean values: true, false, 1, 0, yes, no")?;
+                        writeln!(f, "  Hint: Valid boolean values: true, false, 1, 0, yes, no")?;
                     }
                     "u16" | "u32" | "u64" | "usize" => {
-                        writeln!(f, "  💡 Expected a positive integer (e.g., 8080, 1024)")?;
+                        writeln!(f, "  Hint: Expected a positive integer (e.g., 8080, 1024)")?;
                     }
                     "i16" | "i32" | "i64" | "isize" => {
-                        writeln!(f, "  💡 Expected an integer (e.g., -1, 0, 42)")?;
+                        writeln!(f, "  Hint: Expected an integer (e.g., -1, 0, 42)")?;
                     }
                     "f32" | "f64" => {
-                        writeln!(f, "  💡 Expected a number (e.g., 3.14, -0.5, 100)")?;
+                        writeln!(f, "  Hint: Expected a number (e.g., 3.14, -0.5, 100)")?;
                     }
                     _ => {}
                 }
@@ -83,7 +83,7 @@ impl fmt::Display for Error {
             ErrorKind::ValidationError(field_error) => {
                 writeln!(f)?;
                 writeln!(f, "╭─────────────────────────────────────────────────────────────╮")?;
-                writeln!(f, "│ ❌ Validation failed for environment variable              │")?;
+                writeln!(f, "│ [ERR] Validation failed for environment variable          │")?;
                 writeln!(f, "╰─────────────────────────────────────────────────────────────╯")?;
                 writeln!(f)?;
                 writeln!(f, "  Variable: {}", field_error.env_name)?;
@@ -100,19 +100,19 @@ impl fmt::Display for Error {
             ErrorKind::DotEnvParseError { line, message } => {
                 writeln!(f)?;
                 writeln!(f, "╭─────────────────────────────────────────────────────────────╮")?;
-                writeln!(f, "│ ❌ Failed to parse .env file                                │")?;
+                writeln!(f, "│ [ERR] Failed to parse .env file                            │")?;
                 writeln!(f, "╰─────────────────────────────────────────────────────────────╯")?;
                 writeln!(f)?;
                 writeln!(f, "  Line {}: {}", line, message)?;
                 writeln!(f)?;
-                writeln!(f, "  💡 Each line should be in the format: KEY=value")?;
+                writeln!(f, "  Hint: Each line should be in the format: KEY=value")?;
                 
                 Ok(())
             }
             ErrorKind::Multiple(errors) => {
                 writeln!(f)?;
                 writeln!(f, "╭─────────────────────────────────────────────────────────────╮")?;
-                writeln!(f, "│ ❌ Multiple configuration errors                            │")?;
+                writeln!(f, "│ [ERR] Multiple configuration errors                        │")?;
                 writeln!(f, "╰─────────────────────────────────────────────────────────────╯")?;
                 writeln!(f)?;
                 writeln!(f, "  Found {} error(s):", errors.len())?;

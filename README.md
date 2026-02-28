@@ -1,4 +1,4 @@
-# envconfig 🦀
+# envconfig
 
 [![Crates.io](https://img.shields.io/crates/v/envconfig.svg)](https://crates.io/crates/envconfig)
 [![Documentation](https://docs.rs/envconfig/badge.svg)](https://docs.rs/envconfig)
@@ -8,14 +8,14 @@ A modern, type-safe environment configuration library for Rust with derive macro
 
 ## Features
 
-- 🎯 **Type-safe derive macro** - Define your config once, get parsing and validation for free
-- 📝 **Beautiful error messages** - Clear, actionable errors with suggestions and fix instructions
-- 🔐 **Secret handling** - Built-in `Secret<T>` type that masks values in logs and debug output
-- 📁 **Multi-file .env support** - Automatic loading of `.env`, `.env.local`, `.env.{environment}` files
-- 🔗 **Variable substitution** - Use `${VAR}` syntax in `.env` files
-- 🏗️ **Nested configurations** - Compose configs with automatic prefix support
-- ⏱️ **Duration parsing** - Human-readable durations like `30s`, `5m`, `1h`
-- 📚 **Auto-documentation** - Generate Markdown docs from your config struct
+- **Type-safe derive macro** - Define your config once, get parsing and validation for free
+- **Beautiful error messages** - Clear, actionable errors with suggestions and fix instructions
+- **Secret handling** - Built-in `Secret<T>` type that masks values in logs and debug output
+- **Multi-file .env support** - Automatic loading of `.env`, `.env.local`, `.env.{environment}` files
+- **Variable substitution** - Use `${VAR}` syntax in `.env` files
+- **Nested configurations** - Compose configs with automatic prefix support
+- **Duration parsing** - Human-readable durations like `30s`, `5m`, `1h`
+- **Auto-documentation** - Generate Markdown docs from your config struct
 
 ## Installation
 
@@ -166,7 +166,7 @@ envconfig provides beautiful, actionable error messages:
 ```
 ┌─ Configuration Error ─────────────────────────────────────────┐
 │                                                                │
-│  ✗ Missing required field                                      │
+│  [ERR] Missing required field                                  │
 │                                                                │
 │  Field: DATABASE_URL                                           │
 │  Type:  String                                                 │
@@ -288,16 +288,16 @@ let config = Config::init_from_path("./config")?;
 
 | Feature | envconfig | dotenvy | config | envy |
 |---------|-----------|---------|--------|------|
-| Derive macro | ✅ | ❌ | ❌ | ✅ |
-| .env file loading | ✅ | ✅ | ❌ | ❌ |
-| Beautiful errors | ✅ | ❌ | ❌ | ❌ |
-| Secret masking | ✅ | ❌ | ❌ | ❌ |
-| Duration parsing | ✅ | ❌ | ❌ | ❌ |
-| Variable substitution | ✅ | ❌ | ✅ | ❌ |
-| Auto-documentation | ✅ | ❌ | ❌ | ❌ |
-| Nested configs | ✅ | N/A | ✅ | ✅ |
-| HashMap testing | ✅ | N/A | N/A | ✅ |
-| Maintained | ✅ | ✅ | ✅ | ⚠️ |
+| Derive macro | Yes | No | No | Yes |
+| .env file loading | Yes | Yes | No | No |
+| Beautiful errors | Yes | No | No | No |
+| Secret masking | Yes | No | No | No |
+| Duration parsing | Yes | No | No | No |
+| Variable substitution | Yes | No | Yes | No |
+| Auto-documentation | Yes | No | No | No |
+| Nested configs | Yes | N/A | Yes | Yes |
+| HashMap testing | Yes | N/A | N/A | Yes |
+| Maintained | Yes | Yes | Yes | Limited |
 
 ## License
 
