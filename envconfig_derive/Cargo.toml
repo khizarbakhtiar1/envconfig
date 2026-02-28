@@ -1,0 +1,20 @@
+[package]
+name = "envconfig_derive"
+version = "0.1.0"
+edition = "2021"
+authors = ["Envconfig Contributors"]
+license = "MIT OR Apache-2.0"
+description = "Derive macros for envconfig - type-safe environment configuration"
+repository = "https://github.com/envconfig-rs/envconfig"
+documentation = "https://docs.rs/envconfig_derive"
+keywords = ["env", "config", "derive", "macro"]
+categories = ["config", "development-tools::procedural-macro-helpers"]
+rust-version = "1.70"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2.0", features = ["full", "parsing", "extra-traits"] }
+quote = "1.0"
+proc-macro2 = "1.0"

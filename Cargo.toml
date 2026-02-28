@@ -1,0 +1,44 @@
+[package]
+name = "envconfig"
+version = "0.1.0"
+edition = "2021"
+authors = ["Envconfig Contributors"]
+license = "MIT OR Apache-2.0"
+description = "A modern, type-safe environment configuration library with derive macros, validation, and excellent error messages"
+repository = "https://github.com/envconfig-rs/envconfig"
+documentation = "https://docs.rs/envconfig"
+readme = "README.md"
+keywords = ["env", "config", "dotenv", "environment", "configuration"]
+categories = ["config", "development-tools"]
+rust-version = "1.70"
+
+[workspace]
+members = [".", "envconfig_derive"]
+
+[dependencies]
+envconfig_derive = { path = "./envconfig_derive", version = "0.1.0" }
+thiserror = "1.0"
+once_cell = "1.19"
+
+[dev-dependencies]
+serial_test = "3.0"
+tempfile = "3.10"
+
+[features]
+default = []
+# Enable watching for file changes (hot-reload)
+watch = []
+# Enable secrets management integration
+secrets = []
+
+[[example]]
+name = "basic"
+path = "examples/basic.rs"
+
+[[example]]
+name = "nested"
+path = "examples/nested.rs"
+
+[[example]]
+name = "validation"
+path = "examples/validation.rs"
